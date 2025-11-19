@@ -12,7 +12,7 @@ import retrofit2.converter.gson.GsonConverterFactory;
 //klient URL; moduł do tworzenia połączeń html
 public class RetrofitClientFactory {
 
-	private static Map<String, Retrofit> clientsCache = new HashMap<>();
+	private static final Map<String, Retrofit> clientsCache = new HashMap<>();
 
 	private static final OkHttpClient CLIENT = new OkHttpClient.Builder().build();
 

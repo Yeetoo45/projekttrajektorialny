@@ -64,7 +64,7 @@ public abstract class AbstractPoiGenerator<T extends IPoi> implements IPoiGenera
         final Collection<PoiHolder<T>> finalPois = resolveFinalPois(allAvailablePois, recommendedPois, numberOfPois);
 
         pLog.commitOngoingPLog(
-            String.format("Completed generating %d POIs for profile %s", finalPois.size(), profile.toString()));
+            String.format("Completed generating %d POIs for profile %s", finalPois.size(), profile));
         if (finalPois.size() < numberOfPois) {
             pLog.info("Unable to find sufficient number of pois for this profile!",
                 of("generated_pois", finalPois, "desired_number", numberOfPois));
@@ -97,7 +97,7 @@ public abstract class AbstractPoiGenerator<T extends IPoi> implements IPoiGenera
             .collect(Collectors.toCollection(ArrayList::new));
 
         profile.getLogger().info(String.format("Resolved %d available POIs for this profile", allAvailablePois.size()),
-            of(ALL_POIS, allAvailablePois.stream().collect(Collectors.toList())));
+            of(ALL_POIS, new ArrayList<>(allAvailablePois)));
         profile.getLogger().logParameter(ALL_POIS, allAvailablePois);
         return allAvailablePois;
     }
@@ -105,7 +105,7 @@ public abstract class AbstractPoiGenerator<T extends IPoi> implements IPoiGenera
     private Stream<PoiHolder<T>> getCategoriesWithPois(String category, IProfile profile) {
         final Set<PoiHolder<T>> pois = searchPois(category, profile).stream()
             .map(this::fillAverageSpentTime)
-            .peek(poi -> recommender.storePoi(poi))
+            .peek(recommender::storePoi)
             .map(poi -> PoiHolder.create(profile, poi, new HashMap<String, Object>()))
             .collect(Collectors.toSet());
         if (pois.isEmpty()) {
@@ -174,8 +174,7 @@ public abstract class AbstractPoiGenerator<T extends IPoi> implements IPoiGenera
     protected double resolvePriceRating(PoiHolder<?> element) {
         final int materialStatusAsInt = element.getProfile().getMaterialStatus().ordinal() + 1;
         final int priceLevelAsInt = resolvePriceLevel(element.getPoi()).ordinal() + 1;
-        final double priceRating = ((double)materialStatusAsInt) / priceLevelAsInt;
-        return priceRating;
+        return ((double)materialStatusAsInt) / priceLevelAsInt;
     }
 
     protected abstract Level resolvePriceLevel(IPoi element);
@@ -202,7 +201,7 @@ public abstract class AbstractPoiGenerator<T extends IPoi> implements IPoiGenera
     @SuppressWarnings("unchecked")
     private Collection<PoiHolder<T>> recommendPois(IProfile profile) {
         final Set<PoiHolder<T>> recommendedPois = recommender.recommend(profile).stream()
-            .map(poiWithRating -> (PoiHolder<T>)PoiHolder.create(profile, (T)poiWithRating.getFirst(),
+            .map(poiWithRating -> PoiHolder.create(profile, (T)poiWithRating.getFirst(),
                 of(ATTRACTIVENESS, poiWithRating.getSecond())))
             .collect(Collectors.toSet());
         profile.getLogger().info(String.format("Recommended %d POIs for this profile. Recommender is %s", recommendedPois.size(),
@@ -256,7 +255,7 @@ public abstract class AbstractPoiGenerator<T extends IPoi> implements IPoiGenera
 
     private long alreadyHas(List<PoiHolder<T>> poisForProfile, String category) {
         return poisForProfile.stream()
-            .map(PoiHolder<T>::getPoi)
+            .map(PoiHolder::getPoi)
             .filter(poi -> Objects.equals(poi.getCategory(), category))
             .count();
     }

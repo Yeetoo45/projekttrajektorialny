@@ -10,8 +10,8 @@ package pl.edu.agh.aolesek.bts.trajectory.gui;
  * @author godle
  */
 public class Pair {
-    private double key;
-    private double value;
+    private final double key;
+    private final double value;
     
     public Pair(double key, double value){
         this.key=key;

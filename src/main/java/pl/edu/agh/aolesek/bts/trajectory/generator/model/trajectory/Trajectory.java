@@ -27,7 +27,7 @@ public class Trajectory implements ITrajectory {
 
     public Trajectory(List<Pair<LocalDateTime, IPoi>> poisWithTimestamps, List<Pair<LocalDateTime, Point>> pointsWithTimestamps,
         IProfile profile) {
-        this.trajectoryId = profile.getFullName() + "@" + UUID.randomUUID().toString() + "  [profileId " + profile.getId() + "]";
+        this.trajectoryId = profile.getFullName() + "@" + UUID.randomUUID() + "  [profileId " + profile.getId() + "]";
         this.profile = profile;
         this.poisWithTimestamps = poisWithTimestamps;
         this.pointsWithTimestamps = pointsWithTimestamps;

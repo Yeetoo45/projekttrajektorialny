@@ -45,7 +45,7 @@ public class EditStartPoints extends javax.swing.JFrame {
         //sprzątanie nadmiarowych cyfr rozwinięcia dziesiętnego zawierających śmieci
         private static final DecimalFormat df = new DecimalFormat( "#.#######" );
         public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int column){
-            value = df.format((Number)value);
+            value = df.format(value);
             return super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
         }
     }
@@ -99,10 +99,10 @@ public class EditStartPoints extends javax.swing.JFrame {
                 "Latitude", "Longitude"
             }
         ) {
-            Class[] types = new Class [] {
+            final Class[] types = new Class [] {
                 java.lang.Double.class, java.lang.Double.class
             };
-            boolean[] canEdit = new boolean [] {
+            final boolean[] canEdit = new boolean [] {
                 false, false
             };
 

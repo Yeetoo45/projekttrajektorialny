@@ -28,7 +28,7 @@ public class RandomUtils {
     }
 
     public static int deviated(int baseNumber, int maxDeviation) {
-        return (int)deviated((double)baseNumber, (double)maxDeviation);
+        return (int)deviated(baseNumber, (double)maxDeviation);
     }
 
     public static long deviated(long baseNumber, long maxDeviation) {
@@ -47,7 +47,7 @@ public class RandomUtils {
     }
 
     public static int deviatedByPercentage(int baseNumber, double percentage) {
-        return (int)deviated((double)baseNumber, (percentage * baseNumber));
+        return (int)deviated(baseNumber, (percentage * baseNumber));
     }
 
     public static long deviatedByPercentage(long baseNumber, double percentage) {
@@ -93,18 +93,18 @@ public class RandomUtils {
     }
 
     public static <T> T randomValue(Collection<Pair<T, Double>> collection) {
-        final WeightedRandomBag<T> bag = new WeightedRandomBag<T>();
+        final WeightedRandomBag<T> bag = new WeightedRandomBag<>();
         collection.forEach(pair -> bag.addEntry(pair.getFirst(), pair.getSecond()));
         return bag.getRandom();
     }
 
     public static class WeightedRandomBag<T> {
 
-        private List<Entry> entries = new ArrayList<Entry>();
+        private final List<Entry> entries = new ArrayList<>();
 
         private double accumulatedWeight;
 
-        private Random rand = new Random();
+        private final Random rand = new Random();
 
         public synchronized void addEntry(T item, double weight) {
             accumulatedWeight += weight;
@@ -177,7 +177,7 @@ public class RandomUtils {
 
         @Override
         public BiConsumer<WeightedRandomBag<T>, T> accumulator() {
-            return (bag, val) -> addValueToBag(bag, val);
+            return this::addValueToBag;
         }
 
         public abstract void addValueToBag(WeightedRandomBag<T> bag, T value);
@@ -200,7 +200,7 @@ public class RandomUtils {
         }
 
         public static <U> WeightedBagCollector<U> create(BiConsumer<WeightedRandomBag<U>, U> accumulator) {
-            return new WeightedBagCollector<U>() {
+            return new WeightedBagCollector<>() {
                 @Override
                 public void addValueToBag(WeightedRandomBag<U> bag, U value) {
                     accumulator.accept(bag, value);

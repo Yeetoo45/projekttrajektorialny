@@ -36,7 +36,7 @@ public class OsmOpeningHoursSupplier implements IOpeningHoursSupplier {
 		if (openingHours == null) {
 			return true;
 		}
-		profile.getLogger().info(String.format("Found opening hours for %s (%s)", poi.getName(), String.valueOf(openingHours)));
+		profile.getLogger().info(String.format("Found opening hours for %s (%s)", poi.getName(), openingHours));
 		return checkIfOpened(profile, poi, String.valueOf(openingHours), time);
 
 	}
@@ -122,11 +122,8 @@ public class OsmOpeningHoursSupplier implements IOpeningHoursSupplier {
 			int checkedTime = hour * 60 + min;
 			int start = fromHour * 60 + fromMin;
 			int end = toHour * 60 + toMin;
-			if (start <= checkedTime && checkedTime <= end) {
-				return true;
-			}
-			return false;
-		}
+            return start <= checkedTime && checkedTime <= end;
+        }
 		return false;
 	}
 }

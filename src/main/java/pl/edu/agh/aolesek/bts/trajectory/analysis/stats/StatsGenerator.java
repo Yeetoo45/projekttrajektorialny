@@ -69,7 +69,6 @@ public class StatsGenerator {
     }
 
     private void printMapEntryAsTableRow(Pair<String, Pair<Long, Double>> entry) {
-        System.out.println(
-            String.format("%s \t\t\t %d \t\t\t %.2f", entry.getFirst(), entry.getSecond().getFirst(), entry.getSecond().getSecond()*100));
+        System.out.printf("%s \t\t\t %d \t\t\t %.2f%n", entry.getFirst(), entry.getSecond().getFirst(), entry.getSecond().getSecond()*100);
     }
 }

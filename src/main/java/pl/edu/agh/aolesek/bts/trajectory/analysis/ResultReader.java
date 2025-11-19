@@ -54,7 +54,7 @@ public class ResultReader {
     }
 
     private Collection<ProfileResult> readSingleFile(String path) {
-        try (Reader reader = Files.newBufferedReader(Paths.get(path));) {
+        try (Reader reader = Files.newBufferedReader(Paths.get(path))) {
             final Type typeToken = new TypeToken<Map<String, List<ProfileResult>>>() {}.getType();
             final Map<String, List<ProfileResult>> results = gson.fromJson(reader, typeToken);
             return results.values().stream().flatMap(Collection::stream).collect(Collectors.toList());

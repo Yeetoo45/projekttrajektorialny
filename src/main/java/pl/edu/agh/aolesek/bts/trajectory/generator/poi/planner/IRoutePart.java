@@ -6,7 +6,7 @@ import pl.edu.agh.aolesek.bts.trajectory.generator.poi.IPoi;
 //interfejs z metodami do planowania części trasy
 public interface IRoutePart {
 
-	static final String PLACE_OF_DEPARTURE = "place_of_departure";
+	String PLACE_OF_DEPARTURE = "place_of_departure";
 
 	PoiHolder<? extends IPoi> getSource();
 

@@ -31,7 +31,7 @@ public class OsmPoiGenerator extends AbstractPoiGenerator<OsmPoiAdapter> {
 
     private final OverpassApi api;
 
-    private AtomicInteger requestsCount = new AtomicInteger(0);
+    private final AtomicInteger requestsCount = new AtomicInteger(0);
 
     private final ISpentTimeProvider spentTimeProvider;
 

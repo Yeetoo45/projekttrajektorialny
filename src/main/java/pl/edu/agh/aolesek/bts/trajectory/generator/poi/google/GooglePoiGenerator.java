@@ -28,7 +28,7 @@ public class GooglePoiGenerator extends AbstractPoiGenerator<GooglePoiAdapter> {
 
     private final String placesApiKey;
 
-    private AtomicInteger requestsCount = new AtomicInteger(0);
+    private final AtomicInteger requestsCount = new AtomicInteger(0);
 
     private final ISpentTimeProvider spentTimeProvider;
 

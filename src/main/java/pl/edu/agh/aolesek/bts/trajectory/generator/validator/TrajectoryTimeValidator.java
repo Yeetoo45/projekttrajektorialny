@@ -52,13 +52,12 @@ public class TrajectoryTimeValidator implements ITrajectoryValidator {
 					LocalDateTime timeAtNextPoi = nextPoi.getFirst();
 
 					if (timeAtCurrentPoi.isAfter(timeAtNextPoi)) {
-						logger.warn(String.format("Time at current poi is after time at next poi!"));
+						logger.warn("Time at current poi is after time at next poi!");
 					}
 
 					long secondsBetweenPois = Duration.between(timeAtCurrentPoi, timeAtNextPoi).toSeconds();
 					if (secondsSpentAtLastDestination > secondsBetweenPois) {
-						logger.warn(
-								String.format("Spent more time at previous destination that whole time between pois"));
+						logger.warn("Spent more time at previous destination that whole time between pois");
 					}
 
 					long travelTime = secondsBetweenPois - secondsSpentAtLastDestination;
@@ -85,7 +84,7 @@ public class TrajectoryTimeValidator implements ITrajectoryValidator {
 				currentPoi = nextPoi;
 			}
 		} catch (Exception e) {
-			logger.warn(String.format("An exception occured during validation."));
+			logger.warn("An exception occured during validation.");
 		}
 	}
 

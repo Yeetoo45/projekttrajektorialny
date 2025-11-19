@@ -56,10 +56,10 @@ public class GUIBackend{
     
     public static void getImage(List<String[]> lines){
         int zoom = 13;
-        Double minlat = 180.;
-        Double maxlat = -180.;
-        Double minlon = 180.;
-        Double maxlon = -180.;
+        double minlat = 180.;
+        double maxlat = -180.;
+        double minlon = 180.;
+        double maxlon = -180.;
         for(String[] s:lines){
             if(Double.parseDouble(s[4].replace(",","."))<minlat){
                 minlat = Double.parseDouble(s[4].replace(",","."));
@@ -78,22 +78,22 @@ public class GUIBackend{
         Double midlon = (maxlon+minlon)/2;
         String ml1 = midlat.toString().replace(".",",");
         String ml2 = midlon.toString().replace(".",",");
-        String path = "https://maps.googleapis.com/maps/api/staticmap?center=" + 
-                ml1 + "," + ml2 + "&zoom=" + zoom + "&size=640x640&maptype=roadmap";
+        StringBuilder path = new StringBuilder("https://maps.googleapis.com/maps/api/staticmap?center=" +
+                ml1 + "," + ml2 + "&zoom=" + zoom + "&size=640x640&maptype=roadmap");
         for(String[] t:lines){
-            path = path + "&markers=color:blue%7C" + t[4] + "," + t[5];
+            path.append("&markers=color:blue%7C").append(t[4]).append(",").append(t[5]);
         }
-        path = path + "&path=color:0x0000ff|weight:5";
+        path.append("&path=color:0x0000ff|weight:5");
         for(String[] t:lines){
-            path = path + "|" + t[4] + "," + t[5];
+            path.append("|").append(t[4]).append(",").append(t[5]);
         }
         List<String> cf = getLines("config.cfg");
         String googleKey = cf.get(32);
-        path = path + "&key=" + googleKey;
+        path.append("&key=").append(googleKey);
         System.out.println(path.length());
         System.out.println(path);
         try{
-            createFile(path);
+            createFile(path.toString());
         }
         catch(Exception e) {
             e.printStackTrace();
@@ -106,7 +106,7 @@ public class GUIBackend{
         return number.doubleValue();
     }
     
-    public static void createFile(String path) throws MalformedURLException, IOException {
+    public static void createFile(String path) throws IOException {
         URL url;
         url = new URL(path);
         BufferedImage img = ImageIO.read(url);
@@ -130,17 +130,16 @@ public class GUIBackend{
     
     public static List<String[]> readTrajectories(String fileName){
         try{
-            List<String[]> lines = _readTrajectories(fileName);
-            return lines;
+            return _readTrajectories(fileName);
         }
         catch(Exception e) {
             System.out.println("OSM API Connecting Exception");
-            return new ArrayList();
+            return new ArrayList<>();
         }
     }
     
     private static List<String[]> _readTrajectories(String fileName) throws IOException{
-        List<String[]> lines = new ArrayList();
+        List<String[]> lines = new ArrayList<>();
         File file=new File(fileName);
         try (FileInputStream fis = new FileInputStream(file);
         InputStreamReader isr = new InputStreamReader(fis, StandardCharsets.UTF_8);
@@ -179,7 +178,7 @@ public class GUIBackend{
     }
     
     public static void _resetFile(String path) throws IOException {
-        String extension = path.substring(path.length()-4,path.length());
+        String extension = path.substring(path.length()-4);
         String name = path.substring(0,path.length()-4);
         File backup = new File(name + "_reset" + extension);
         File file = new File(path);
@@ -188,8 +187,7 @@ public class GUIBackend{
     
     public static Pair getOSMCoordinate(String text){
         try{
-            Pair pair = _getOSMCoordinate(text);
-            return pair;
+            return _getOSMCoordinate(text);
         }
         catch(Exception e) {
             System.out.println("OSM API Connecting Exception");
@@ -197,7 +195,7 @@ public class GUIBackend{
         }
     }
     
-    public static Pair _getOSMCoordinate (String text) throws MalformedURLException, ProtocolException, IOException{
+    public static Pair _getOSMCoordinate (String text) throws IOException{
         text = text.replace(" ", "+");
         text=text.replaceAll("ą","a");
         text=text.replaceAll("ć","c");
@@ -223,12 +221,12 @@ public class GUIBackend{
         conn.setRequestMethod("GET");
         BufferedReader br = new BufferedReader(new InputStreamReader(conn.getInputStream()));
         String result = br.readLine();
-        if (result.equals("") || result.toCharArray()[1] != '{') {
+        if (result.isEmpty() || result.toCharArray()[1] != '{') {
             System.out.println("OSM API nie potrafił wykonać poprawnego geokodowania");
         }
         JSONObject jsonObj = new JSONObject(result.replaceAll("^.|.$", ""));
-        Double latitude = jsonObj.getDouble("lat");
-        Double longitude = jsonObj.getDouble("lon");
+        double latitude = jsonObj.getDouble("lat");
+        double longitude = jsonObj.getDouble("lon");
         Formatter formatter = new Formatter();
         formatter.format("%.7f", latitude);
         formatter.format("%.7f", longitude);
@@ -240,8 +238,7 @@ public class GUIBackend{
     
     public static Pair getGoogleCoordinate(String googleKey, String text){
         try{
-            Pair pair = _getGoogleCoordinate(googleKey,text);
-            return pair;
+            return _getGoogleCoordinate(googleKey,text);
         }
         catch(Exception e) {
             System.out.println("Google API Connecting Exception");
@@ -255,8 +252,7 @@ public class GUIBackend{
         Gson gson = new GsonBuilder().setPrettyPrinting().create();
         String str1=gson.toJson(results[0].geometry.location.lat);
         String str2=gson.toJson(results[0].geometry.location.lng);
-        Pair pair = new Pair(Double.parseDouble(str1),Double.parseDouble(str2));
-        return pair;
+        return new Pair(Double.parseDouble(str1),Double.parseDouble(str2));
     }
     
     public static void savePairs(List<Pair> pairs, String fileName){
@@ -269,7 +265,7 @@ public class GUIBackend{
     }
     
     public static List<Pair> getPairs(String fileName){
-        List<Pair> pairs = new ArrayList<Pair>();
+        List<Pair> pairs = new ArrayList<>();
         try{
             pairs = _getPairs(fileName);
         }
@@ -280,7 +276,7 @@ public class GUIBackend{
     }
     
     public static List<String> getLines(String fileName){
-        List<String> lines = new ArrayList<String>();
+        List<String> lines = new ArrayList<>();
         try{
             lines = _getLines(fileName);
         }
@@ -309,7 +305,7 @@ public class GUIBackend{
     }
     
     private static List<Pair> _getPairs(String fileName) throws IOException{
-        List<Pair> pairs = new ArrayList();
+        List<Pair> pairs = new ArrayList<>();
         File file=new File(fileName);
         try (FileInputStream fis = new FileInputStream(file);
         InputStreamReader isr = new InputStreamReader(fis, StandardCharsets.UTF_8);
@@ -326,7 +322,7 @@ public class GUIBackend{
 
     private static void _updateFile(List<String> lines, String fileName) throws IOException {
         File file = new File(fileName);
-        StringBuffer sb = new StringBuffer();
+        StringBuilder sb = new StringBuilder();
         int lineNumber = 0;
         try (FileInputStream fis=new FileInputStream(file);
         InputStreamReader isr = new InputStreamReader(fis, StandardCharsets.UTF_8);
@@ -354,7 +350,7 @@ public class GUIBackend{
         try (FileInputStream fis = new FileInputStream(file);
         InputStreamReader isr = new InputStreamReader(fis, StandardCharsets.UTF_8);
         BufferedReader br = new BufferedReader(isr)){
-            List<String> lines = new ArrayList();
+            List<String> lines = new ArrayList<>();
             String line;
             while((line = br.readLine()) != null){
                 lines.add(processLine(line));

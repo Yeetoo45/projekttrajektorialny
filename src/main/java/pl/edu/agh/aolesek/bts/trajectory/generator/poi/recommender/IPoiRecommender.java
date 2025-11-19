@@ -19,23 +19,20 @@ public interface IPoiRecommender {
 
     Collection<Pair<IPoi, Double>> recommend(IProfile profile);
 
-    public void stopContext();
+    void stopContext();
 
+    @Getter
     @RequiredArgsConstructor
-    public class Rating implements Serializable {
+    class Rating implements Serializable {
 
         private static final long serialVersionUID = 1L;
 
-        @Getter
         private final long userId;
 
-        @Getter
         private final long poiId;
 
-        @Getter
         private final double rating;
 
-        @Getter
         private final long timestamp;
     }
 }

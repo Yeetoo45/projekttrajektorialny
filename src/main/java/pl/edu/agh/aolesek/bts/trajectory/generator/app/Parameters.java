@@ -104,7 +104,7 @@ public enum Parameters {
     AVERAGE_NUMBER_OF_VISITED_POIS_DEVIATION,
 
     /**
-     * Modules set used for building context for validator. Possible values available in {@link TrajectoryGeneratorModulesFactory}:
+     * Modules set used for building context for validator. Possible values available in {}:
      * OpenRouteServiceAndOverpass, OpenRouteServiceOverpassRecommender, GoogleMapsAPI
      */
     MODULE,
