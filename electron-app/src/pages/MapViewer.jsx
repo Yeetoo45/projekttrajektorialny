@@ -34,7 +34,7 @@ const MapViewer = () => {
     const loadFiles = async () => {
         try {
             const fileList = await window.electronAPI.listFiles('output');
-            setFiles(fileList.filter(f => f.endsWith('.json') && !f.endsWith('.log.json')));
+            setFiles(fileList.filter(f => (f.endsWith('.json') || f.endsWith('.geojson')) && !f.endsWith('.log.json')));
         } catch (err) {
             console.error(err);
         }
@@ -50,12 +50,23 @@ const MapViewer = () => {
 
             // Try to center map on first feature
             if (data.features && data.features.length > 0) {
-                const firstCoord = data.features[0].geometry.coordinates[0];
+                const geometry = data.features[0].geometry;
+                if (!geometry || !geometry.coordinates) return;
+
+                const firstCoord = geometry.coordinates;
                 // GeoJSON is [lon, lat], Leaflet is [lat, lon]
-                if (Array.isArray(firstCoord) && firstCoord.length >= 2) {
-                    // It might be a LineString [[lon, lat], ...] or Point [lon, lat]
-                    const coord = Array.isArray(firstCoord[0]) ? firstCoord[0] : firstCoord;
-                    setCenter([coord[1], coord[0]]);
+                let lat, lon;
+
+                if (geometry.type === 'Point') {
+                    [lon, lat] = firstCoord;
+                } else if (geometry.type === 'LineString' || geometry.type === 'MultiPoint') {
+                    [lon, lat] = firstCoord[0];
+                } else if (geometry.type === 'Polygon' || geometry.type === 'MultiLineString') {
+                    [lon, lat] = firstCoord[0][0];
+                }
+
+                if (lat !== undefined && lon !== undefined) {
+                    setCenter([lat, lon]);
                 }
             }
         } catch (err) {
@@ -81,8 +92,8 @@ const MapViewer = () => {
                             key={file}
                             onClick={() => selectFile(file)}
                             className={`w-full text-left px-4 py-3 rounded-lg transition-colors text-sm truncate ${selectedFile === file
-                                    ? 'bg-blue-600/20 text-blue-400 border border-blue-500/30'
-                                    : 'text-gray-300 hover:bg-gray-700'
+                                ? 'bg-blue-600/20 text-blue-400 border border-blue-500/30'
+                                : 'text-gray-300 hover:bg-gray-700'
                                 }`}
                             title={file}
                         >

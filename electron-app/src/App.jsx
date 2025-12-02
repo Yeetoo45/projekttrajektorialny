@@ -1,6 +1,7 @@
 import React from 'react';
 import { HashRouter as Router, Routes, Route } from 'react-router-dom';
 import Layout from './components/Layout';
+import ErrorBoundary from './components/ErrorBoundary';
 import Home from './pages/Home';
 import ConfigEditor from './pages/ConfigEditor';
 import StartPointsEditor from './pages/StartPointsEditor';
@@ -20,17 +21,19 @@ const Placeholder = ({ title }) => (
 function App() {
   return (
     <Router>
-      <Layout>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/config" element={<ConfigEditor />} />
-          <Route path="/run" element={<RunGenerator />} />
-          <Route path="/visualize" element={<MapViewer />} />
-          <Route path="/startpoints" element={<StartPointsEditor />} />
-          <Route path="/trajectories" element={<TrajectoriesEditor />} />
-          <Route path="/profiles" element={<ProfilesEditor />} />
-        </Routes>
-      </Layout>
+      <ErrorBoundary>
+        <Layout>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/config" element={<ConfigEditor />} />
+            <Route path="/run" element={<RunGenerator />} />
+            <Route path="/visualize" element={<MapViewer />} />
+            <Route path="/startpoints" element={<StartPointsEditor />} />
+            <Route path="/trajectories" element={<TrajectoriesEditor />} />
+            <Route path="/profiles" element={<ProfilesEditor />} />
+          </Routes>
+        </Layout>
+      </ErrorBoundary>
     </Router>
   );
 }
