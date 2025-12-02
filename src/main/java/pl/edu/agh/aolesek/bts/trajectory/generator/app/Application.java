@@ -82,6 +82,11 @@ public class Application {
             });
             log.info(String.format("Finished handling generated trajectories after %d ms. %d handlers found.",
                 System.currentTimeMillis() - start, resultHandlers.size()));
+
+            if (results.isEmpty()) {
+                throw new RuntimeException("No trajectories were generated. Please check your configuration and ensure external services (ORS, Overpass) are running and reachable.");
+            }
+
         } finally {
             recommender.stopContext();
         }

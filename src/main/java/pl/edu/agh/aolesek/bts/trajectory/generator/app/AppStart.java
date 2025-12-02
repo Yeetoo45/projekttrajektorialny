@@ -35,6 +35,7 @@ public class AppStart {
             app.start(); //uruchamia aplikację widoczną w konsoli
         } catch (RuntimeException e) {
             errorHandler.handleError(e); //zgłaszanie błędów
+            throw e;
         } finally {
             log.info("Finished after " + (Duration.ofMillis(System.currentTimeMillis() - start))); //log wyświetlany w konsoli
             RetrofitClientFactory.shutdown();

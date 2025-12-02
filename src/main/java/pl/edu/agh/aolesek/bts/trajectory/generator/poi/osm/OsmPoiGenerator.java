@@ -5,6 +5,8 @@ import java.util.Locale;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 
+import java.util.Collections;
+
 import com.google.common.collect.ImmutableMap;
 import com.google.inject.Inject;
 
@@ -64,7 +66,7 @@ public class OsmPoiGenerator extends AbstractPoiGenerator<OsmPoiAdapter> {
             .map(OsmPoiModel::getElements)
             .onErrorReturn(throwable -> {
                 profile.getLogger().warn("An error occured while searching POIs.", throwable);
-                return null;
+                return Collections.emptyList();
             })
             .blockingGet()
             .stream()
@@ -72,7 +74,6 @@ public class OsmPoiGenerator extends AbstractPoiGenerator<OsmPoiAdapter> {
             .collect(Collectors.toList());
     }
 
-    //oczekiwany format odpowiedzi na zapytanie
     private String createOverpasQueryForSearchByTag(String bbox, String phrase) {
         return String.format("[out:json];node(%s)[~\".*\"~\"%s\"];out;", bbox, phrase);
     }
