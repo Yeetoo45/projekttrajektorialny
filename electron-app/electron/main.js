@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain } = require('electron');
+const { app, BrowserWindow, ipcMain, Menu } = require('electron');
 const path = require('path');
 const { spawn } = require('child_process');
 const log = require('electron-log');
@@ -11,6 +11,10 @@ function createWindow() {
     mainWindow = new BrowserWindow({
         width: 1200,
         height: 800,
+        title: 'Trajectory Generator',
+        autoHideMenuBar: true,
+        frame: false,
+        titleBarStyle: 'hidden',
         webPreferences: {
             preload: path.join(__dirname, 'preload.js'),
             nodeIntegration: false,
@@ -18,12 +22,21 @@ function createWindow() {
         }
     });
 
+    // Remove any application menu (hides the top menu bar)
+    Menu.setApplicationMenu(null);
+
     if (process.env.NODE_ENV === 'development') {
         mainWindow.loadURL('http://localhost:5173');
         mainWindow.webContents.openDevTools();
     } else {
         mainWindow.loadFile(path.join(__dirname, '../dist/index.html'));
     }
+
+    // Ensure title sticks even if the frontend tries to set it
+    mainWindow.on('page-title-updated', (e) => {
+        e.preventDefault();
+        mainWindow.setTitle('Trajectory Generator');
+    });
 }
 
 app.whenReady().then(() => {
