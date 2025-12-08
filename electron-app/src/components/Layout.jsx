@@ -8,8 +8,8 @@ const NavItem = ({ to, icon, label }) => {
         <Link
             to={to}
             className={`flex items-center px-4 py-3 mb-2 rounded-lg transition-colors ${isActive
-                    ? 'bg-blue-600 text-white shadow-lg'
-                    : 'text-gray-400 hover:bg-gray-800 hover:text-white'
+                ? 'bg-blue-600 text-white shadow-lg'
+                : 'text-gray-400 hover:bg-gray-800 hover:text-white'
                 }`}
         >
             <span className="mr-3">{icon}</span>
@@ -33,17 +33,17 @@ const Layout = ({ children }) => {
                     <div className="mb-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">
                         Main
                     </div>
-                    <NavItem to="/" icon="🏠" label="Dashboard" />
-                    <NavItem to="/run" icon="▶️" label="Run Generator" />
-                    <NavItem to="/visualize" icon="🗺️" label="Visualization" />
+                    <NavItem to="/" icon={<i className="fa-solid fa-house"></i>} label="Dashboard" />
+                    <NavItem to="/run" icon={<i className="fa-solid fa-play"></i>} label="Run Generator" />
+                    <NavItem to="/visualize" icon={<i className="fa-solid fa-map"></i>} label="Visualization" />
 
                     <div className="mt-8 mb-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">
                         Configuration
                     </div>
-                    <NavItem to="/config" icon="⚙️" label="Generator Config" />
-                    <NavItem to="/startpoints" icon="📍" label="Start Points" />
-                    <NavItem to="/trajectories" icon="📈" label="Trajectories" />
-                    <NavItem to="/profiles" icon="👥" label="Profiles" />
+                    <NavItem to="/config" icon={<i className="fa-solid fa-gear"></i>} label="Generator Config" />
+                    <NavItem to="/startpoints" icon={<i className="fa-solid fa-location-dot"></i>} label="Start Points" />
+                    <NavItem to="/trajectories" icon={<i className="fa-solid fa-chart-line"></i>} label="Trajectories" />
+                    <NavItem to="/profiles" icon={<i className="fa-solid fa-users"></i>} label="Profiles" />
                 </nav>
 
                 <div className="p-4 border-t border-gray-800 text-xs text-gray-600 text-center">

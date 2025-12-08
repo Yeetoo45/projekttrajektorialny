@@ -56,14 +56,14 @@ const RunGenerator = () => {
                             onClick={handleRun}
                             className="px-8 py-3 rounded-lg font-bold bg-green-600 hover:bg-green-500 shadow-lg hover:shadow-green-500/30 transition-all flex items-center"
                         >
-                            <span className="mr-2">▶️</span> Run Generator
+                            <span className="mr-2"><i className="fa-solid fa-play"></i></span> Run Generator
                         </button>
                     ) : (
                         <button
                             onClick={handleStop}
                             className="px-8 py-3 rounded-lg font-bold bg-red-600 hover:bg-red-500 shadow-lg hover:shadow-red-500/30 transition-all flex items-center animate-pulse"
                         >
-                            <span className="mr-2">⏹️</span> Stop Process
+                            <span className="mr-2"><i className="fa-solid fa-stop"></i></span> Stop Process
                         </button>
                     )}
                 </div>
@@ -80,9 +80,9 @@ const RunGenerator = () => {
                     )}
                     {logs.map((log, i) => (
                         <div key={i} className={`flex gap-3 ${log.type === 'error' ? 'text-red-400' :
-                                log.type === 'success' ? 'text-green-400' :
-                                    log.type === 'warning' ? 'text-yellow-400' :
-                                        'text-gray-300'
+                            log.type === 'success' ? 'text-green-400' :
+                                log.type === 'warning' ? 'text-yellow-400' :
+                                    'text-gray-300'
                             }`}>
                             <span className="text-gray-600 shrink-0">[{log.time}]</span>
                             <span className="break-all whitespace-pre-wrap">{log.msg}</span>
