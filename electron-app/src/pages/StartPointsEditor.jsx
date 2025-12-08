@@ -78,8 +78,8 @@ const StartPointsEditor = () => {
                         onClick={handleSave}
                         disabled={saving}
                         className={`px-6 py-2 rounded-lg font-medium transition-all ${saving
-                                ? 'bg-gray-600 cursor-not-allowed'
-                                : 'bg-blue-600 hover:bg-blue-500 shadow-lg hover:shadow-blue-500/30'
+                            ? 'bg-gray-600 cursor-not-allowed'
+                            : 'bg-blue-600 hover:bg-blue-500 shadow-lg hover:shadow-blue-500/30'
                             }`}
                     >
                         {saving ? 'Saving...' : 'Save Changes'}
@@ -125,7 +125,7 @@ const StartPointsEditor = () => {
                                     onClick={() => removePoint(point.id)}
                                     className="text-red-400 hover:text-red-300 p-2 hover:bg-red-400/10 rounded-lg transition-colors"
                                 >
-                                    🗑️
+                                    <i className="fa-solid fa-trash"></i>
                                 </button>
                             </div>
                         </div>

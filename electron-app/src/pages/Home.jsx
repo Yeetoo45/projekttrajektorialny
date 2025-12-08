@@ -31,42 +31,42 @@ const Home = () => {
                     title="Generator Config"
                     description="Configure simulation parameters like speed, POIs, and time spent."
                     to="/config"
-                    icon="⚙️"
+                    icon={<i className="fa-solid fa-gear"></i>}
                     color="blue"
                 />
                 <Card
                     title="Run Generator"
                     description="Execute the Java backend to generate new trajectory datasets."
                     to="/run"
-                    icon="▶️"
+                    icon={<i className="fa-solid fa-play"></i>}
                     color="green"
                 />
                 <Card
                     title="Visualization"
                     description="Interactive map view of generated trajectories and POIs."
                     to="/visualize"
-                    icon="🗺️"
+                    icon={<i className="fa-solid fa-map"></i>}
                     color="purple"
                 />
                 <Card
                     title="Start Points"
                     description="Define starting locations for the generated trajectories."
                     to="/startpoints"
-                    icon="📍"
+                    icon={<i className="fa-solid fa-location-dot"></i>}
                     color="red"
                 />
                 <Card
                     title="Profiles"
                     description="Manage user profiles and behavioral patterns."
                     to="/profiles"
-                    icon="👥"
+                    icon={<i className="fa-solid fa-users"></i>}
                     color="yellow"
                 />
                 <Card
                     title="Trajectories"
                     description="Fine-tune trajectory generation rules and constraints."
                     to="/trajectories"
-                    icon="📈"
+                    icon={<i className="fa-solid fa-chart-line"></i>}
                     color="indigo"
                 />
             </div>
