@@ -13,8 +13,7 @@ function createWindow() {
         height: 800,
         title: 'Trajectory Generator',
         autoHideMenuBar: true,
-        frame: false,
-        titleBarStyle: 'hidden',
+        frame: true,
         webPreferences: {
             preload: path.join(__dirname, 'preload.js'),
             nodeIntegration: false,
@@ -32,7 +31,6 @@ function createWindow() {
         mainWindow.loadFile(path.join(__dirname, '../dist/index.html'));
     }
 
-    // Ensure title sticks even if the frontend tries to set it
     mainWindow.on('page-title-updated', (e) => {
         e.preventDefault();
         mainWindow.setTitle('Trajectory Generator');

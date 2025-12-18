@@ -34,7 +34,8 @@ const MapViewer = () => {
     const loadFiles = async () => {
         try {
             const fileList = await window.electronAPI.listFiles('output');
-            setFiles(fileList.filter(f => (f.endsWith('.json') || f.endsWith('.geojson')) && !f.endsWith('.log.json')));
+            // Pokazuj tylko pliki z rozszerzeniem .geojson
+            setFiles(fileList.filter(f => f.endsWith('.geojson')));
         } catch (err) {
             console.error(err);
         }

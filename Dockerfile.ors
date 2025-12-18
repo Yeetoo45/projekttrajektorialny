@@ -1,0 +1,10 @@
+FROM openrouteservice/openrouteservice:latest
+
+# Kopiuj plik OSM Małopolski
+COPY ors-data/files/malopolskie.osm.pbf /home/ors/files/malopolskie.osm.pbf
+
+# Kopiuj konfigurację do właściwego katalogu
+COPY ors-data/ors-config.yml /home/ors/config/ors-config.yml
+
+# Usuń prebuilt grafy i domyślny plik Heidelberg
+RUN rm -rf /home/ors/graphs/* && rm -f /home/ors/files/example-heidelberg.test.pbf

@@ -20,10 +20,6 @@ const Home = () => {
                 <h1 className="text-4xl md:text-5xl font-extrabold mb-4 bg-gradient-to-r from-blue-400 via-purple-500 to-pink-500 bg-clip-text text-transparent animate-gradient">
                     Trajectory Generator
                 </h1>
-                <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-                    Advanced tool for generating and analyzing mobility trajectories.
-                    Configure parameters, run simulations, and visualize results.
-                </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

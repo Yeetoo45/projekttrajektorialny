@@ -1,0 +1,13 @@
+ors:
+  engine:
+    source_file: /home/ors/files/malopolskie.osm.pbf
+    profile_default:
+      build:
+        source_file: /home/ors/files/malopolskie.osm.pbf
+    profiles:
+      driving-car:
+        enabled: true
+      foot-walking:
+        enabled: true
+      cycling-regular:
+        enabled: true
