@@ -1,8 +1,7 @@
 package pl.edu.agh.aolesek.bts.trajectory.generator.poi;
 
 import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.IOException;
+import java.io.InputStreamReader;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Random;
@@ -34,13 +33,14 @@ public class RandomSpentTimeProvider implements ISpentTimeProvider {
     }
 
     private void readData() {
-        try (BufferedReader reader = new BufferedReader(new FileReader(getClass().getClassLoader().getResource(DATA_FILE).getFile()))) {
+        try (BufferedReader reader = new BufferedReader(
+                new InputStreamReader(getClass().getClassLoader().getResourceAsStream(DATA_FILE)))) {
             String line = reader.readLine();
             while (line != null) {
                 processLine(line);
                 line = reader.readLine();
             }
-        } catch (IOException e) {
+        } catch (Exception e) {
             log.error("Unable to read spent time data from file", e);
         }
     }
@@ -62,9 +62,10 @@ public class RandomSpentTimeProvider implements ISpentTimeProvider {
         final String category = poi.getCategory();
         if (baseDurationsForCategories.containsKey(category)) {
             final Long base = baseDurationsForCategories.get(category);
-            return RandomUtils.deviatedByPercentage(base, config.getDouble(Parameters.GENERATED_SPENT_SECONDS_BASE_PERCENTAGE_DEVIATION));
+            return RandomUtils.deviatedByPercentage(base,
+                    config.getDouble(Parameters.GENERATED_SPENT_SECONDS_BASE_PERCENTAGE_DEVIATION));
         }
         return config.getLong(Parameters.GENERATED_SPENT_SECONDS_BASE)
-            + rnd.nextInt((int)(config.getLong(Parameters.GENERATED_SPENT_SECONDS_MAX) - 15));
+                + rnd.nextInt((int) (config.getLong(Parameters.GENERATED_SPENT_SECONDS_MAX) - 15));
     }
 }

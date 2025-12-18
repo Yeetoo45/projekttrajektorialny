@@ -63,7 +63,7 @@ ipcMain.handle('java:start', async (_event, args) => {
     let commandArgs = [];
 
     if (fs.existsSync(jarPath)) {
-        commandArgs = ['-jar', jarPath];
+        commandArgs = ['-cp', jarPath, 'pl.edu.agh.aolesek.bts.trajectory.generator.app.AppStart'];
     } else {
         // Fallback to classes if jar not found (dev mode maybe?)
         // But user has a shaded jar in the list_dir output: bts-trajectory-generator-0.0.1-SNAPSHOT-shaded.jar
