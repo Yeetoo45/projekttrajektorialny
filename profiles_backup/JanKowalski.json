@@ -52,7 +52,7 @@
     },
     {
       "first": "bar",
-      "second": 3.862569288863539E-4
+      "second": 0.0003862569288863539
     }
   ],
   "materialStatus": "C",
@@ -80,8 +80,8 @@
     "distanceFactor": 0.6205527828385632
   },
   "placeOfDeparture": {
-    "lat": 50.020246,
-    "lon": 20.020913
+    "lat": 52.241212,
+    "lon": 21.024593
   },
   "maxRange": 2660.545203120663
 }

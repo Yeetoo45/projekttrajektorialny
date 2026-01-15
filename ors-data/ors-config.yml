@@ -1,9 +1,9 @@
 ors:
   engine:
-    source_file: /home/ors/files/malopolskie.osm.pbf
+    source_file: /home/ors/files/warsaw.osm.pbf
     profile_default:
       build:
-        source_file: /home/ors/files/malopolskie.osm.pbf
+        source_file: /home/ors/files/warsaw.osm.pbf
     profiles:
       driving-car:
         enabled: true

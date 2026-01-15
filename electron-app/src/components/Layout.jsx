@@ -34,6 +34,7 @@ const Layout = ({ children }) => {
                         Main
                     </div>
                     <NavItem to="/" icon={<i className="fa-solid fa-house"></i>} label="Dashboard" />
+                    <NavItem to="/city-setup" icon={<i className="fa-solid fa-city"></i>} label="City Setup" />
                     <NavItem to="/run" icon={<i className="fa-solid fa-play"></i>} label="Run Generator" />
                     <NavItem to="/visualize" icon={<i className="fa-solid fa-map"></i>} label="Visualization" />
 

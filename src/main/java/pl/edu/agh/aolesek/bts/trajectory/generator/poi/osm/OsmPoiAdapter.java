@@ -13,7 +13,8 @@ public class OsmPoiAdapter implements IPoi {
 
     private final OsmModelElement osmModel;
 
-    // text phrase that was used to match this poi to the profile (category, tag, depends on implementation)
+    // text phrase that was used to match this poi to the profile (category, tag,
+    // depends on implementation)
     private final String foundBecause;
 
     private long averageSecondsSpent;
@@ -32,12 +33,12 @@ public class OsmPoiAdapter implements IPoi {
 
     @Override
     public double getLat() {
-        return osmModel.getLat();
+        return osmModel.getEffectiveLat();
     }
 
     @Override
     public double getLon() {
-        return osmModel.getLon();
+        return osmModel.getEffectiveLon();
     }
 
     @Override

@@ -9,6 +9,7 @@ import TrajectoriesEditor from './pages/TrajectoriesEditor';
 import ProfilesEditor from './pages/ProfilesEditor';
 import RunGenerator from './pages/RunGenerator';
 import MapViewer from './pages/MapViewer';
+import CitySetup from './pages/CitySetup';
 
 // Placeholder components for now
 const Placeholder = ({ title }) => (
@@ -25,6 +26,7 @@ function App() {
         <Layout>
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/city-setup" element={<CitySetup />} />
             <Route path="/config" element={<ConfigEditor />} />
             <Route path="/run" element={<RunGenerator />} />
             <Route path="/visualize" element={<MapViewer />} />

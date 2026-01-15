@@ -30,10 +30,11 @@ public class OpenRouteServicePoiRouter extends AbstractRouter {
 	@Inject
 	public OpenRouteServicePoiRouter(Config config) {
 		super(config);
-		this.api = RetrofitClientFactory.getRetrofitInstanceRaw(config.get(Parameters.ORS_URL)).create(OpenRouteServiceApi.class);
+		this.api = RetrofitClientFactory.getRetrofitInstanceRaw(config.get(Parameters.ORS_URL))
+				.create(OpenRouteServiceApi.class);
 	}
 
-	//modyfikacja czasu pokonywania odcinka
+	// modyfikacja czasu pokonywania odcinka
 	@Override
 	protected double modifyDuration(IProfile profile, String transportMode, double totalDuration) {
 		if (defaultMode().equals(transportMode)) {
@@ -49,28 +50,35 @@ public class OpenRouteServicePoiRouter extends AbstractRouter {
 	}
 
 	@Override
-	protected String checkTransportMode(String transportMode)
-	{
-		//konwersja nazw środków transportu z myślą o krzyżowaniu usług
-		switch(transportMode){
+	protected String checkTransportMode(String transportMode) {
+		// konwersja nazw środków transportu z myślą o krzyżowaniu usług
+		switch (transportMode) {
 			case "driving":
-				return "driving";
+			case "car":
+				return "driving-car"; // ORS wymaga "driving-car" nie "driving"
 			case "bicycling":
-				return "cycling-regular"; //domyślny rodzaj podróży rowerem
+			case "cycling":
+				return "cycling-regular"; // domyślny rodzaj podróży rowerem
 			case "transit":
-				return "driving"; //z powodu braku transportu zbiorowego w ORS zamieniam na transport samochodowy
+				return "driving-car"; // z powodu braku transportu zbiorowego w ORS zamieniam na transport samochodowy
 			case "walking":
+			case "foot":
 				return "foot-walking";
+			case "foot-walking":
+			case "driving-car":
+			case "cycling-regular":
+			case "cycling-road":
+			case "cycling-mountain":
+			case "cycling-electric":
+				return transportMode; // już jest w formacie ORS
 			default:
-				return "correct";
+				return "foot-walking"; // fallback zamiast "correct" które powodowało błąd
 		}
 	}
 
-	//tworzenie zapytania
+	// tworzenie zapytania
 	@Override
 	protected RoutingForPart queryExternalProvider(Point from, Point to, String transportMode) throws IOException {
-
-
 
 		final ResponseBody content = api
 				.route(transportMode, resolveApiKey(), poiToString(from), poiToString(to))
@@ -83,10 +91,11 @@ public class OpenRouteServicePoiRouter extends AbstractRouter {
 		return key == null ? "" : key;
 	}
 
-	//wypakowywanie danych z odpowiedzi na zapytanie
+	// wypakowywanie danych z odpowiedzi na zapytanie
 	@SuppressWarnings("unchecked")
 	private RoutingForPart extractRoutingFromExternalService(FeatureCollection featureCollection) {
-		final Map<String, Object> summary = (Map<String, Object>) featureCollection.getFeature(0).getProperties().get("summary");
+		final Map<String, Object> summary = (Map<String, Object>) featureCollection.getFeature(0).getProperties()
+				.get("summary");
 		final Geometry geometry = featureCollection.getFeature(0).getGeometry();
 		try {
 			final double duration = (double) summary.get("duration");

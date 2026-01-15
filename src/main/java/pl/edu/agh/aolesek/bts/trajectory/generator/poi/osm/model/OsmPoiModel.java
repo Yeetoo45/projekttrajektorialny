@@ -22,6 +22,38 @@ public class OsmPoiModel {
 
         double lon;
 
+        // For way/relation elements, Overpass returns center coordinates in this nested
+        // object
+        Center center;
+
         Map<String, String> tags;
+
+        // Helper method to get effective latitude (handles both nodes and ways)
+        public double getEffectiveLat() {
+            if (lat != 0.0) {
+                return lat;
+            }
+            if (center != null) {
+                return center.getLat();
+            }
+            return 0.0;
+        }
+
+        // Helper method to get effective longitude (handles both nodes and ways)
+        public double getEffectiveLon() {
+            if (lon != 0.0) {
+                return lon;
+            }
+            if (center != null) {
+                return center.getLon();
+            }
+            return 0.0;
+        }
+    }
+
+    @Data
+    public static class Center {
+        double lat;
+        double lon;
     }
 }
